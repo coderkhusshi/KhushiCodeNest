@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Khushi Kumari — Java Full Stack Developer & Instructor</title>
+  <meta name="description" content="Khushi Kumari — Java Full Stack Developer (Capgemini) & Web Development Instructor. Book a free demo class or request a project quote." />
+  <meta name="keywords" content="Khushi Kumari, Java Full Stack, Spring Boot, React, Angular, PostgreSQL, Instructor, Portfolio, Project, Class, Demo" />
+  <link rel="canonical" href="https://khushikumari.dev" />
+  <meta property="og:title" content="Khushi Kumari — Java Full Stack Developer & Instructor" />
+  <meta property="og:description" content="Book a free demo class or request project help. 3+ years at Capgemini, instructor with practical, project-based teaching." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://i.pravatar.cc/800?img=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Structured Data (Person + Course + Service + WebSite) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"Person","name":"Khushi Kumari","jobTitle":"Java Full Stack Developer & Instructor","url":"https://khushikumari.dev","sameAs":["https://linkedin.com/in/khushikumari","https://github.com/khushikumari","https://youtube.com/@KhushiKumari"],"description":"Java Full Stack Developer (Capgemini) — Spring Boot, React/Angular, PostgreSQL. Instructor with hands-on project-based courses."},
+      {"@type":"Course","name":"Full Stack Java Project Course","description":"Hands-on Java full-stack course with Spring Boot backend and React/Angular frontend, includes deployment and code reviews.","provider":{"@type":"Person","name":"Khushi Kumari"}},
+      {"@type":"Service","name":"Full Stack Development & Mentorship","description":"Freelance development, mentoring and project delivery for startups and clients.","provider":{"@type":"Person","name":"Khushi Kumari"}},
+      {"@type":"WebSite","name":"Khushi Kumari Portfolio","url":"https://khushikumari.dev"}
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Google Analytics placeholder: replace G-XXXXXXXXXX -->
+  <script>
+    (function(){
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX'); /* <-- Replace with your GA ID */
+    })();
+  </script>
+
+  <!-- Google Translate widget: we initialize below and also provide a language selector that sets googtrans cookie -->
+  <style>
+    :root{
+      --bg:#0a0f1c; --surface:#0f1624; --card:#12182b; --text:#f5f7fa; --muted:#9aa4c2;
+      --accent:#00e6e6; --accent2:#7fff00; --danger:#ff4d6d;
+      --radius:14px; --shadow:0 14px 36px rgba(0,230,230,0.06); --maxw:1200px;
+      --section-alt: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      --glass: rgba(255,255,255,0.03);
+      --accent-cta: linear-gradient(135deg,var(--accent),var(--accent2));
+      --reading-size: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    /* top progress bar (scroll) */
+    #scrollProgress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:250}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:220;background:linear-gradient(180deg,rgba(10,15,25,0.98), rgba(10,15,25,0.90));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-family:Space Grotesk, sans-serif;font-size:18px;color:var(--accent)}
+    .brand img{width:48px;height:48px;border-radius:50%;border:2px solid rgba(0,230,230,0.15);object-fit:cover}
+    .nav-links{display:flex;gap:10px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    .nav-links a:hover, .nav-links a.active{background:var(--card);color:var(--accent)}
+    .cta{background:var(--accent);color:#000;padding:8px 14px;border-radius:12px;font-weight:700}
+
+    /* small util */
+    .muted{color:var(--muted);font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+    .hidden{display:none}
+
+    /* Mobile drawer */
+    .toggle{display:none;background:none;border:0;color:var(--text);font-size:22px}
+    @media(max-width:920px){ .nav-links{display:none} .toggle{display:block} }
+    .drawer{position:fixed;right:0;top:0;height:100%;width:320px;background:var(--card);transform:translateX(110%);transition:transform .28s ease;padding:20px;box-shadow: -6px 0 24px rgba(0,0,0,0.6);z-index:260}
+    .drawer.open{transform:translateX(0)}
+    .drawer a{display:block;padding:10px 0;color:var(--text);border-bottom:1px dashed rgba(255,255,255,0.02)}
+    .drawer .socials{margin-top:12px;display:flex;gap:8px}
+
+    /* Hero (video background + overlay) */
+    .hero-wrap{position:relative;overflow:hidden;border-radius:14px;padding:36px;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));}
+    .hero-video{position:absolute;inset:0;object-fit:cover;opacity:0.12;pointer-events:none}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center;padding:28px 0}
+    @media(max-width:1000px){ .hero{grid-template-columns:1fr; padding:18px 0} }
+    .eyebrow{color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;font-size:13px}
+    h1{font-family:Space Grotesk, sans-serif;font-size:2.35rem;margin:10px 0;line-height:1.05}
+    p.lead{color:var(--muted);margin-bottom:18px;max-width:56ch;font-size:var(--reading-size);line-height:1.6}
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{border:0;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--accent-cta);color:#000;box-shadow:0 10px 30px rgba(0,230,230,0.06)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}
+    .btn.small{padding:8px 12px;font-size:14px}
+
+    .profile{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:22px;border-radius:14px;text-align:center;box-shadow:var(--shadow)}
+    .profile img{width:120px;height:120px;border-radius:50%;border:3px solid rgba(0,230,230,0.12);margin-bottom:10px;object-fit:cover}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+    .chip{background:rgba(0,230,230,0.06);color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+
+    /* section spacing & alternation */
+    section{padding:64px 0}
+    @media(max-width:900px){ section{padding:36px 0} }
+    section.alt{background:var(--section-alt)}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow);}
+
+    .section-title{font-size:1.6rem;color:var(--accent);text-align:center;margin-bottom:12px;font-weight:700}
+    .section-sub{color:var(--muted);text-align:center;margin-bottom:18px}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+    .project-card{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);transition:transform .33s ease, box-shadow .33s ease;display:flex;flex-direction:column;min-height:160px}
+    .project-card:hover{transform:translateY(-8px);box-shadow:0 22px 36px rgba(0,0,0,0.5)}
+    .project-card .thumb{height:120px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center}
+    .project-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .project-card:hover .thumb img{transform:scale(1.06)}
+    .project-card h4{margin:6px 0 6px}
+    .project-meta{display:flex;gap:8px;align-items:center;margin-top:auto}
+
+    /* timeline */
+    .timeline{display:flex;flex-direction:column;gap:14px;position:relative;padding-left:18px}
+    .timeline::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent2),var(--accent));opacity:0.06}
+    .t-item{display:flex;gap:12px;align-items:flex-start}
+    .t-dot{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+    .t-item strong{color:var(--accent);display:block}
+
+    /* pricing */
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .price-card{padding:18px;border-radius:12px;position:relative;text-align:center}
+    .ribbon{position:absolute;top:12px;right:-28px;transform:rotate(45deg);background:var(--accent2);color:#000;padding:6px 36px;font-weight:700;font-size:12px;border-radius:6px}
+
+    /* booking tabs & multi-step forms */
+    .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+    .tab{padding:10px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:700;display:flex;gap:8px;align-items:center}
+    .tab.active{background:var(--accent);color:#000;box-shadow:0 8px 20px rgba(0,230,230,0.06)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:800px){ .form-grid{grid-template-columns:1fr} }
+    fieldset{border:0;padding:0;margin:0}
+    .form-step{display:none}
+    .form-step.active{display:block;animation:fadeIn .36s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .progress-pill{height:8px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden;margin-bottom:12px}
+    .progress-pill > div{height:100%;width:0;background:var(--accent-cta);transition:width .4s ease}
+
+    /* forms */
+    input,select,textarea{background:#0b1220;border:1px solid rgba(255,255,255,0.03);color:var(--text);padding:10px;border-radius:10px;width:100%;outline:none;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+    .form-actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+
+    /* feedback & testimonials */
+    .feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media(max-width:900px){ .feedback-grid{grid-template-columns:1fr} }
+    .review-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;font-weight:700}
+    .review-meta{font-weight:700;color:var(--accent)}
+    .stars{color:gold;margin-top:6px}
+
+    /* FAQ */
+    .faq .q{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .faq .a{padding:12px;color:var(--muted);display:none}
+    .faq-search{display:flex;gap:8px;margin-bottom:12px}
+
+    /* small UI elements */
+    .cta-banner{background:linear-gradient(90deg, rgba(0,230,230,0.06), rgba(127,255,0,0.03));padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0}
+    .counter-grid{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+
+    /* floating controls */
+    .float-actions{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:240}
+    .float-btn{background:var(--accent-cta);color:#000;padding:12px 14px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,230,230,0.06);display:flex;align-items:center;gap:10px}
+    .whatsapp{background:linear-gradient(135deg,#25d366,#1fae5a);color:#000;padding:10px;border-radius:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+    .currency-switch{background:var(--card);border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* back to top */
+    #backTop{position:fixed;right:18px;bottom:120px;background:var(--card);color:var(--text);padding:10px;border-radius:50%;display:none;z-index:240;box-shadow:0 10px 24px rgba(0,0,0,0.45)}
+
+    /* cookie banner */
+    .cookie-banner{position:fixed;left:16px;right:16px;bottom:18px;background:var(--card);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,0.5);z-index:250}
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* small responsive tweaks */
+    @media(max-width:640px){ .profile img{width:110px;height:110px} .chip{font-size:12px;padding:6px 8px} .section-title{font-size:1.35rem} .container{padding:14px} }
+
+  </style>
+</head>
+<body>
+  <!-- scroll progress -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav container" role="navigation" aria-label="Main navigation">
+      <div style="display:flex;align-items:center;gap:12px">
+        <a class="brand" href="#home" aria-label="Home"><img src="profile pic.jpg" alt="Khushi Kumari - Java Developer">Khushi Kumari</a>
+        <!-- breadcrumbs (updates on scroll) -->
+        <div id="breadcrumb" style="color:var(--muted);font-size:13px;margin-left:8px">Home</div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main nav links">
+        <a href="#about" data-target="about">About</a>
+        <a href="#services" data-target="services">Services</a>
+        <a href="#projects" data-target="projects">Projects</a>
+        <a href="#experience" data-target="experience">Experience</a>
+        <a href="#pricing" data-target="pricing">Pricing</a>
+        <a href="#book" data-target="book" class="cta">Free Demo</a>
+        <a href="#feedback" data-target="feedback">Feedback</a>
+        <a href="#contact" data-target="contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <!-- Language selector using Google Translate cookie approach -->
+        <select id="langSelect" aria-label="Select language" title="Change language" style="border-radius:10px;padding:8px;background:var(--card);border:1px solid rgba(255,255,255,0.03);color:var(--muted)">
+          <option value="auto">Language</option>
+          <option value="en">English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+
+        <select id="headerCurrency" class="currency-switch" aria-label="Currency switcher (header)">
+          <option value="USD">$ USD</option>
+          <option value="INR">₹ INR</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+
+        <button class="tab mode-toggle" id="modeToggle" aria-label="Toggle theme">Dark/Light</button>
+        <button class="toggle" id="openMenu" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile drawer -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button id="closeMenu" aria-label="Close menu">✕</button>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#book">Free Demo</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#contact">Contact</a>
+
+    <div class="socials" style="margin-top:18px">
+      <a href="https://linkedin.com/in/khushikumari" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/khushikumari" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://youtube.com/@KhushiKumari" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </aside>
+
+  <main class="container" id="home">
+    <!-- HERO (video background + overlay) -->
+    <section class="hero-wrap reveal">
+      <video class="hero-video" autoplay muted loop playsinline src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" aria-hidden="true"></video>
+
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <div class="eyebrow">Java Full Stack • Instructor • Mentor</div>
+          <h1 id="hero-heading">I build production-ready Java applications & train developers to ship them.</h1>
+          <p class="lead">3+ years at Capgemini. Expert in Java, Spring Boot, React/Angular, PostgreSQL, API design and cloud deployments. Hands-on, project-based teaching and real-world production experience.</p>
+
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <div class="actions" role="group">
+              <a class="btn primary" href="#book" aria-label="Book Demo CTA">✨ Book Free Demo</a>
+              <a class="btn ghost" href="#projects" aria-label="View Projects">View Projects</a>
+            </div>
+
+            <div style="margin-left:12px;">
+              <div style="font-size:13px;color:var(--muted)">Response time</div>
+              <div style="font-weight:700">I usually reply within <span style="color:var(--accent)">12–24 hours</span>.</div>
+              <div class="muted small">Available daily <strong>3 AM — 12 AM IST</strong> (mostly).</div>
+              <div id="localTimeNote" class="muted small"></div>
+            </div>
+          </div>
+
+          <!-- hero counters -->
+          <div style="margin-top:18px" class="counter-grid">
+            <div style="text-align:center;padding:10px">
+              <div style="font-size:20px;font-weight:800" class="counter" data-target="100">0</div>
+              <div class="muted small">APIs shipped</div>
+            </div>
+            <div style="text-align:center;padding:10px">
+              <div style="font-size:20px;font-weight:800" class="counter" data-target="50">0</div>
+              <div class="muted small">Students mentored</div>
+            </div>
+            <div style="text-align:center;padding:10px">
+              <div style="font-size:20px;font-weight:800" class="counter" data-target="15">0</div>
+              <div class="muted small">Projects delivered</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile">
+          <img src="profile pic.jpg" alt="Khushi Kumari photo - Java Full Stack Developer" loading="lazy">
+          <h3>Khushi Kumari</h3>
+          <p class="muted">Java Full Stack Developer & Instructor</p>
+          <div class="skills" aria-hidden="false">
+            <span class="chip">Java</span>
+            <span class="chip">Spring Boot</span>
+            <span class="chip">React</span>
+            <span class="chip">Angular</span>
+            <span class="chip">PostgreSQL</span>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+            <a class="social" href="https://linkedin.com/in/khushikumari" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+            <a class="social" href="https://github.com/khushikumari" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+            <a class="social" href="https://youtube.com/@KhushiKumari" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+          </div>
+
+          <div style="margin-top:12px">
+            <a class="btn ghost" href="/resume.pdf" download aria-label="Download Resume">Download Resume (PDF)</a>
+          </div>
+        </aside>
+      </section>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title" class="alt reveal">
+      <h2 id="about-title" class="section-title">About</h2>
+      <p class="section-sub muted" style="max-width:84ch;margin:8px auto 20px">Delivering secure, scalable full-stack applications and teaching developers to ship real projects. I combine engineering rigor with practical mentorship.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center">
+        <div class="card">
+          <h3 style="margin-top:0">My approach</h3>
+          <p style="font-size:var(--reading-size);line-height:1.8">I design and deliver full-stack applications focused on performance, security and maintainability. I’ve shipped 100+ APIs, implemented OAuth2 flows, and optimized database performance. As an instructor I emphasize building production-ready projects you can show clients or employers.</p>
+
+          <h4 style="margin-top:12px">Highlights</h4>
+          <ul class="muted" style="line-height:1.7">
+            <li>Capgemini (2022—Present): Full Stack Developer</li>
+            <li>Instructor (Codeyoung) — project-focused classes</li>
+            <li>Online Tutor (Superprof) — 1:1 coaching</li>
+            <li>Certifications: Azure • Google Cloud • Microservices</li>
+          </ul>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <img src="profile pic.jpg" alt="Khushi Kumari professional photo" style="width:140px;height:140px;border-radius:12px;margin:0 auto 12px" loading="lazy">
+          <h4 style="margin:6px 0">Teaching style</h4>
+          <p class="muted" style="line-height:1.6">Project-first, outcome-driven. Short focused sessions with hands-on tasks, real deployments, and code reviews.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+            <div class="chip">1:1 Mentorship</div>
+            <div class="chip">Project Reviews</div>
+            <div class="chip">Interview Prep</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <div class="cta-banner reveal" role="region" aria-label="Call to action">
+      <div>
+        <strong style="font-size:1rem">🚀 Ready to improve your portfolio or get help with a project?</strong>
+        <div class="muted small">Book a demo and we'll review your project plan together.</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a class="btn primary" href="#book">Book Demo</a>
+        <a class="btn ghost" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-title" class="reveal">
+      <h2 id="services-title" class="section-title">Services</h2>
+      <p class="section-sub muted">Services for startups, learners and companies — from development to mentorship.</p>
+
+      <div class="pricing-grid reveal" style="gap:18px">
+        <div class="price-card card">
+          <h4>🎓 Mentorship & Classes</h4>
+          <p class="muted" style="line-height:1.6">Project-based learning, interview prep, and 1:1 mentorship. Short practice assignments and code review.</p>
+          <div style="margin-top:12px"><strong>From $12 / session</strong></div>
+          <div style="margin-top:10px"><a class="btn primary" href="#book">Book Demo</a></div>
+        </div>
+
+        <div class="price-card card">
+          <h4>💻 Freelance Projects</h4>
+          <p class="muted" style="line-height:1.6">Full-stack apps, APIs, payment integration & cloud deployments.</p>
+          <div style="margin-top:12px"><strong>From $150</strong></div>
+          <div style="margin-top:10px"><a class="btn ghost" href="#contact">Request Quote</a></div>
+        </div>
+
+        <div class="price-card card">
+          <h4>🏢 Enterprise / Team Training</h4>
+          <p class="muted" style="line-height:1.6">Custom upskilling programs and bootcamps for teams.</p>
+          <div style="margin-top:12px"><strong>Custom pricing</strong></div>
+          <div style="margin-top:10px"><a class="btn ghost" href="#contact">Get in touch</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKED WITH / LOGOS carousel -->
+    <section class="alt reveal" aria-labelledby="worked-with">
+      <h2 id="worked-with" class="section-title">Worked With / Technologies</h2>
+      <p class="section-sub muted">Trusted by learners and clients — technologies I use and organizations I've worked with.</p>
+
+      <div style="display:flex;gap:12px;align-items:center;overflow:hidden;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent)">
+        <div id="logoCar" style="display:flex;gap:18px;align-items:center;white-space:nowrap;animation:scrollLogos 18s linear infinite">
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">Capgemini</div>
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">Codeyoung</div>
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">Superprof</div>
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">Java</div>
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">Spring</div>
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">React</div>
+          <div style="padding:8px 18px;background:rgba(255,255,255,0.02);border-radius:8px">PostgreSQL</div>
+        </div>
+      </div>
+      <style>@keyframes scrollLogos { 0% { transform: translateX(0);} 100% { transform: translateX(-30%);} }</style>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-title" class="reveal">
+      <h2 id="projects-title" class="section-title">Projects</h2>
+      <p class="section-sub muted">Selected projects that highlight production readiness, payment integrations, real-time systems, and dashboards.</p>
+      <div class="projects">
+        <article class="project-card card">
+          <div class="thumb"><img src="https://picsum.photos/800/400?random=1" alt="E-commerce screenshot"></div>
+          <h4>E-commerce App</h4>
+          <p class="muted">Spring Boot + Angular. Payment integration & 1000+ daily transactions.</p>
+          <div class="project-meta"><a class="small" href="#" target="_blank">Live demo</a><a class="small" href="#" target="_blank">Source</a></div>
+        </article>
+
+        <article class="project-card card">
+          <div class="thumb"><img src="https://picsum.photos/800/400?random=2" alt="E-Gas screenshot"></div>
+          <h4>E-Gas Booking</h4>
+          <p class="muted">Real-time booking & scheduling, Java + Spring backend.</p>
+          <div class="project-meta"><a class="small" href="#">Case study</a></div>
+        </article>
+
+        <article class="project-card card">
+          <div class="thumb"><img src="https://picsum.photos/800/400?random=3" alt="Bus portal screenshot"></div>
+          <h4>Bus Reservation Portal</h4>
+          <p class="muted">Seat selection, availability, and secure payments.</p>
+          <div class="project-meta"><a class="small" href="#">Live demo</a></div>
+        </article>
+
+        <article class="project-card card">
+          <div class="thumb"><img src="https://picsum.photos/800/400?random=4" alt="Kanban screenshot"></div>
+          <h4>Kanban Task App</h4>
+          <p class="muted">Team collaboration with board, tasks & realtime updates.</p>
+          <div class="project-meta"><a class="small" href="#">Source</a></div>
+        </article>
+
+        <article class="project-card card">
+          <div class="thumb"><img src="https://picsum.photos/800/400?random=5" alt="Portfolio builder screenshot"></div>
+          <h4>Portfolio Builder</h4>
+          <p class="muted">Fast deploy portfolio template & admin customization.</p>
+          <div class="project-meta"><a class="small" href="#">Template</a></div>
+        </article>
+
+        <article class="project-card card">
+          <div class="thumb"><img src="https://picsum.photos/800/400?random=6" alt="Invoice system screenshot"></div>
+          <h4>Invoice Management System</h4>
+          <p class="muted">Automated billing, PDF invoices & reporting dashboard.</p>
+          <div class="project-meta"><a class="small" href="#">Case study</a></div>
+        </article>
+      </div>
+      <div style="margin-top:12px;text-align:center"><a class="btn small ghost" href="/portfolio.pdf" download>Download Portfolio (PDF)</a></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="exp-title" class="alt reveal">
+      <h2 id="exp-title" class="section-title">Experience</h2>
+      <div class="card timeline">
+        <div class="t-item">
+          <div class="t-dot" aria-hidden="true"></div>
+          <div>
+            <strong>Capgemini</strong>
+            <div class="muted">Full Stack Developer — 2022—Present</div>
+            <div class="muted">Built APIs, microservices, and production features for enterprise clients.</div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot" aria-hidden="true"></div>
+          <div>
+            <strong>Codeyoung</strong>
+            <div class="muted">Instructor — 2024—Present</div>
+            <div class="muted">Hands-on full-stack courses and mentorship.</div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot" aria-hidden="true"></div>
+          <div>
+            <strong>Superprof</strong>
+            <div class="muted">Online Tutor — 2023—Present</div>
+            <div class="muted">1:1 coaching and project guidance.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" aria-labelledby="pricing-title" class="reveal">
+      <h2 id="pricing-title" class="section-title">Pricing</h2>
+      <div style="display:flex;justify-content:center;margin-bottom:12px;gap:12px;align-items:center">
+        <label class="small">Currency</label>
+        <select id="currency" class="currency-switch" aria-label="Currency switcher (pricing)">
+          <option value="USD">$ USD</option>
+          <option value="INR">₹ INR</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid">
+        <div class="price-card card">
+          <div class="ribbon">Free Demo</div>
+          <h4>Class — Per Session</h4>
+          <div class="price price-amount" data-usd="12" data-inr="999" data-eur="11"> $12 <span class="muted">(~₹999)</span></div>
+          <p class="muted">One-on-one or group sessions. First demo free.</p>
+        </div>
+
+        <div class="price-card card">
+          <h4>Project — Basic</h4>
+          <div class="price price-amount" data-usd="150" data-inr="12499" data-eur="137"> $150 <span class="muted">(~₹12,499)</span></div>
+          <p class="muted">Small brochure site or landing page. 1–2 week timeline.</p>
+        </div>
+
+        <div class="price-card card">
+          <h4>Project — Standard / Premium</h4>
+          <div class="price price-amount" data-usd="300" data-inr="24999" data-eur="275"> $300 <span class="muted">(~₹24,999)</span></div>
+          <div class="muted">Premium projects from $600+</div>
+          <p class="muted">Enterprise-grade apps, APIs, and integrations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK / ENQUIRY (multi-step forms with tabbed switch) -->
+    <section id="book" aria-labelledby="book-title" class="alt reveal">
+      <h2 id="book-title" class="section-title">Book / Enquiry</h2>
+      <p class="section-sub muted">Request a free demo or send a project brief — I reply within 12–24 hours (business days).</p>
+
+      <div class="tabs" role="tablist" aria-label="Booking tabs">
+        <button class="tab active" data-target="classForm" role="tab" aria-selected="true">📘 Book Class</button>
+        <button class="tab" data-target="projForm" role="tab">💼 Project Enquiry</button>
+      </div>
+
+      <!-- CLASS FORM: multi-step (2 steps) -->
+      <form id="classForm" class="card" action="https://formspree.io/f/xkgvywbp" method="POST" novalidate>
+        <div class="progress-pill" aria-hidden="true"><div id="classProgress" style="width:0%"></div></div>
+
+        <fieldset class="form-step active" data-step="1">
+          <div class="form-grid">
+            <input name="name" type="text" placeholder="Name *" required aria-label="Name">
+            <input name="email" type="email" placeholder="Email *" required aria-label="Email">
+            <input id="classPhone" name="phone" type="tel" placeholder="+91 7479747781" pattern="^\+?[0-9\s\-]{6,20}$" aria-label="Phone">
+            <select name="classType" required aria-label="Class type">
+              <option value="">Select Class Type</option>
+              <option>Java</option>
+              <option>Web Dev</option>
+              <option>JavaScript</option>
+              <option>HTML/CSS</option>
+              <option>Python</option>
+              <option>AI Course</option>
+              <option>Java Core</option>
+            </select>
+            <input name="preferred_date" type="text" placeholder="Preferred date (e.g. 10 Sep 2025)">
+            <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end">
+              <button type="button" class="btn ghost" id="classNext">Next →</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="2">
+          <div class="form-grid">
+            <textarea name="requirements" placeholder="Any specific topics or requirements?" aria-label="Requirements"></textarea>
+            <input name="timezone" type="text" placeholder="Your timezone (optional)">
+            <div style="grid-column:1/-1" class="form-actions">
+              <button type="button" class="btn ghost" id="classBack">← Back</button>
+              <button type="submit" class="btn primary">Request Demo</button>
+              <div class="muted note">First demo free • Availability: 3 AM — 12 AM IST</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="classFormMsg" class="muted" style="margin-top:12px"></div>
+      </form>
+
+      <!-- PROJECT FORM: multi-step -->
+      <form id="projForm" class="card" action="https://formspree.io/f/xkgvywbp" method="POST" enctype="multipart/form-data" novalidate style="display:none">
+        <div class="progress-pill" aria-hidden="true"><div id="projProgress" style="width:0%"></div></div>
+
+        <fieldset class="form-step active" data-step="1">
+          <div class="form-grid">
+            <input name="name" type="text" placeholder="Name *" required>
+            <input name="email" type="email" placeholder="Email *" required>
+            <input id="projPhone" name="phone" type="tel" placeholder="+44 7123 456789" pattern="^\+?[0-9\s\-]{6,20}$">
+            <input name="company" type="text" placeholder="Company (optional)">
+            <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end">
+              <button type="button" class="btn ghost" id="projNext">Next →</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="2">
+          <div class="form-grid">
+            <textarea name="description" placeholder="Project Description *" required></textarea>
+            <input name="deadline" type="text" placeholder="Deadline (e.g. 10 Sep 2025)">
+            <input name="attachment" type="file" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+            <div style="grid-column:1/-1" class="form-actions">
+              <button type="button" class="btn ghost" id="projBack">← Back</button>
+              <button type="submit" class="btn primary">Request Quote</button>
+              <button type="button" class="btn ghost" id="payDeposit">Pay Deposit (placeholder)</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="projFormMsg" class="muted" style="margin-top:12px"></div>
+      </form>
+
+      <div style="margin-top:18px" class="card reveal">
+        <h4 style="margin:6px 0">Booking Improvements</h4>
+        <ul class="muted" style="line-height:1.7">
+          <li>Instant calendar booking: Calendly/Google Calendar (click "Book Instant Slot").</li>
+          <li>Payments: Stripe / PayPal / Razorpay integration (server-side required).</li>
+          <li>All forms include basic phone pattern and (optional) reCAPTCHA placeholder for spam protection.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA between sections -->
+    <div class="cta-banner reveal" role="region"><div><strong>Want a project review now?</strong><div class="muted small">Send your brief and I'll reply in 12–24 hours.</div></div><div><a class="btn primary" href="#contact">Send Brief</a></div></div>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" aria-labelledby="feedback-title" class="reveal">
+      <h2 id="feedback-title" class="section-title">Feedback</h2>
+      <p class="section-sub muted">Share your experience — student testimonials and client reviews are shown separately below.</p>
+
+      <div class="card">
+        <form id="feedbackForm" class="form-grid" style="align-items:start" action="https://formspree.io/f/xkgvywbp" method="POST">
+          <input id="fbName" name="name" type="text" placeholder="Your name *" required>
+          <input id="fbRole" name="role" type="text" placeholder="Role / Company (optional)">
+          <select id="fbType" name="type" required>
+            <option value="">Feedback type</option>
+            <option value="class">Class (Student)</option>
+            <option value="project">Project (Client)</option>
+          </select>
+          <div style="grid-column:1/-1">
+            <label for="fbRating" class="muted" style="display:block;margin-bottom:6px">Rating</label>
+            <select id="fbRating" name="rating" style="width:140px;padding:8px;border-radius:8px;background:#0b1220;border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+          <textarea id="fbMessage" name="message" placeholder="Write your feedback..." style="grid-column:1/-1" required></textarea>
+
+          <div class="form-actions" style="grid-column:1/-1">
+            <button type="submit" class="btn primary">Submit Feedback</button>
+            <div id="fbMsg" class="muted" style="margin-left:8px"></div>
+          </div>
+        </form>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="feedback-grid">
+        <div>
+          <h3 style="color:var(--accent);margin:6px 0">Student Testimonials</h3>
+          <div id="classReviews" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <h3 style="color:var(--accent);margin:6px 0">Client Reviews</h3>
+          <div id="projectReviews" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (with search) -->
+    <section id="faq" aria-labelledby="faq-title" class="alt reveal">
+      <h2 id="faq-title" class="section-title">FAQ</h2>
+      <p class="section-sub muted">Common questions about demos, payments and availability.</p>
+
+      <div class="card faq">
+        <div class="faq-search">
+          <input id="faqSearch" type="search" placeholder="Search FAQs..." style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:#0b1220;color:var(--text)">
+          <button class="btn ghost" id="clearFaq">Clear</button>
+        </div>
+
+        <div class="q" data-answer="The first demo is free and lasts 30 minutes."><span>What's included in the free demo?</span><span>+</span></div>
+        <div class="a">The first demo is free and lasts 30 minutes. We discuss your goals and I show a quick project plan.</div>
+
+        <div class="q" data-answer="Yes — I accept international payments via Stripe/PayPal."><span>How do payments work?</span><span>+</span></div>
+        <div class="a">Yes — I accept international payments via Stripe/PayPal. For projects I take a deposit and then milestone payments.</div>
+
+        <div class="q" data-answer="I work on weekdays evenings and weekends by appointment."><span>What are your timings?</span><span>+</span></div>
+        <div class="a">I work on weekdays evenings and weekends by appointment. Times shown are IST (UTC+5:30).</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title" class="reveal">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+        <div>
+          <p class="muted">Email: <a href="mailto:trustmekhushi07200207@gmail.com">trustmekhushi07200207@gmail.com</a></p>
+          <p class="muted">Phone: <a href="tel:+917479747781">+91 7479 747 781</a></p>
+          <p class="muted">Location: Navi Mumbai / Remote</p>
+          <p class="small">Timezone: IST (UTC+5:30) — please state your timezone when booking.</p>
+          <p class="small" style="margin-top:8px">I reply within <strong>12–24 hours</strong> and am available mostly 3 AM — 12 AM IST.</p>
+        </div>
+
+        <div class="socials">
+          <a class="social" href="https://linkedin.com/in/khushikumari" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a class="social" href="https://github.com/khushikumari" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a class="social" href="https://youtube.com/@KhushiKumari" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="text-align:center;padding-bottom:40px">
+      <p>&copy; <span id="yr"></span> Khushi Kumari. All rights reserved.</p>
+      <p class="small muted">Privacy • Terms • Refund Policy (add pages on server)</p>
+    </div>
+  </footer>
+
+  <!-- Floating actions -->
+  <div class="float-actions" aria-hidden="false">
+    <a href="#book" class="float-btn" title="Book Demo">Book Demo ✨</a>
+    <a class="whatsapp" href="https://wa.me/917479747781?text=Hi%20Khushi%2C%20I%20would%20like%20a%20free%20demo." target="_blank" rel="noopener" title="WhatsApp Chat">WhatsApp</a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select id="floatCurrency" class="currency-switch" aria-label="Quick currency switch">
+        <option value="$">$</option>
+        <option value="₹">₹</option>
+        <option value="€">€</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button id="backTop" aria-label="Back to top">↑</button>
+
+  <!-- Cookie consent banner -->
+  <div class="cookie-banner" id="cookieBanner" style="display:none">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#000;font-weight:700">KK</div>
+      <div>
+        <div style="font-weight:700">We use cookies</div>
+        <div class="muted small">To personalize content and analyze traffic. By continuing you agree to our Privacy Policy.</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn primary" id="acceptCookies">Accept</button>
+      <button class="btn ghost" id="manageCookies">Manage</button>
+    </div>
+  </div>
+
+  <!-- Google Translate element (hidden by default - used by language selector) -->
+  <div id="google_translate_element" style="display:none"></div>
+
+  <!-- reCAPTCHA placeholder -->
+  <!-- <script src="https://www.google.com/recaptcha/api.js?render=your_site_key"></script> -->
+
+  <script>
+    /* ----------- Basic UI wiring and helpers ----------- */
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Drawer
+    const drawer = document.getElementById('drawer');
+    document.getElementById('openMenu').addEventListener('click', ()=>{ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false') });
+    document.getElementById('closeMenu').addEventListener('click', ()=>{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true') });
+
+    // smooth anchor scroll for navigation
+    document.querySelectorAll('.nav-links a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const href = a.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    /* ----------- Scroll progress bar & scroll-based active nav & breadcrumb ----------- */
+    const scrollProgress = document.getElementById('scrollProgress');
+    const sections = document.querySelectorAll('main section, main > div.cta-banner');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const breadcrumb = document.getElementById('breadcrumb');
+
+    // scroll progress
+    window.addEventListener('scroll', ()=>{
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (window.scrollY / docHeight) * 100;
+      scrollProgress.style.width = scrolled + '%';
+      // back to top show
+      const backTop = document.getElementById('backTop');
+      if (window.scrollY > 600) backTop.style.display = 'block'; else backTop.style.display = 'none';
+    });
+
+    // intersection observer for active nav and breadcrumb + reveal animations
+    const sectionObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = entry.target.id || entry.target.getAttribute('aria-labelledby') || '';
+        if (entry.isIntersecting) {
+          // set active nav link
+          navLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          // set breadcrumb text nicely
+          if (id) {
+            // map id to title
+            const title = entry.target.querySelector('.section-title') ? entry.target.querySelector('.section-title').textContent : id;
+            breadcrumb.textContent = title || 'Home';
+          }
+        }
+        // reveal animations
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { root: null, threshold: 0.45 });
+
+    document.querySelectorAll('main section, main > div.cta-banner').forEach(s=>{
+      s.classList.add('reveal');
+      sectionObserver.observe(s);
+    });
+
+    // also observe smaller reveal elements
+    document.querySelectorAll('.reveal').forEach(el => sectionObserver.observe(el));
+
+    /* ----------- reveal for individual cards/elements (IntersectionObserver) ---------- */
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('in');
+      });
+    }, {threshold: 0.18});
+    document.querySelectorAll('.project-card, .price-card, .profile, .card').forEach(el => revealObserver.observe(el));
+
+    /* ----------- animated counters when visible ---------- */
+    function animateCounter(el, target) {
+      const duration = 1400;
+      const start = 0;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        el.textContent = Math.floor(progress * (target - start) + start);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    const counterObserver = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target || '0', 10);
+          if (!el.__animated) { animateCounter(el, target); el.__animated = true; }
+          obs.unobserve(el);
+        }
+      });
+    }, {threshold:0.4});
+    document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+    /* ----------- Back to top click ---------- */
+    document.getElementById('backTop').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    /* ----------- Multi-step forms (class & project) ---------- */
+    function setupMultiStep(formId, nextBtnId, backBtnId, progressElId) {
+      const form = document.getElementById(formId);
+      if (!form) return;
+      const steps = Array.from(form.querySelectorAll('.form-step'));
+      const progressEl = document.getElementById(progressElId);
+      let current = 0;
+      function showStep(index) {
+        steps.forEach((s,i)=> s.classList.toggle('active', i===index));
+        const percent = Math.round(((index) / (steps.length - 1)) * 100);
+        if (progressEl) progressEl.style.width = percent + '%';
+      }
+      showStep(0);
+      const nextBtn = document.getElementById(nextBtnId);
+      if (nextBtn) nextBtn.addEventListener('click', ()=> { current = Math.min(current+1, steps.length-1); showStep(current); });
+      const backBtn = document.getElementById(backBtnId);
+      if (backBtn) backBtn.addEventListener('click', ()=> { current = Math.max(current-1,0); showStep(current); });
+      // allow Enter to go next; form submit handled via AJAX below
+    }
+    setupMultiStep('classForm','classNext','classBack','classProgress');
+    setupMultiStep('projForm','projNext','projBack','projProgress');
+
+    /* ----------- Tabs switching between Book Class and Project Enquiry ---------- */
+    document.querySelectorAll('.tabs .tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-target');
+        const classForm = document.getElementById('classForm');
+        const projForm = document.getElementById('projForm');
+        if (target === 'classForm') { classForm.style.display = 'block'; projForm.style.display = 'none'; classForm.scrollIntoView({behavior:'smooth', block:'start'}); }
+        else { classForm.style.display = 'none'; projForm.style.display = 'block'; projForm.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    /* ----------- Smooth form submission via Formspree (AJAX) ---------- */
+    async function setupFormAjax(formId, msgId) {
+      const form = document.getElementById(formId);
+      const msgEl = document.getElementById(msgId);
+      if (!form || !msgEl) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msgEl.style.color = ''; msgEl.textContent = 'Sending...';
+        const data = new FormData(form);
+        try {
+          const res = await fetch(form.action, { method: form.method || 'POST', body: data, headers: { 'Accept': 'application/json' } });
+          if (res.ok) {
+            msgEl.style.color = '#8ef0a3'; msgEl.textContent = 'Thanks — your request was sent!'; form.reset();
+            setTimeout(()=>msgEl.textContent = '',6000);
+          } else {
+            const payload = await res.json().catch(()=>({}));
+            msgEl.style.color = '#ff8a9b'; msgEl.textContent = (payload?.error || (payload?.errors && payload.errors.map(x=>x.message).join(', '))) || 'Submission failed. Try again.';
+            setTimeout(()=>msgEl.textContent = '',8000);
+          }
+        } catch (err) {
+          msgEl.style.color = '#ff8a9b'; msgEl.textContent = 'Network error. Please try again.'; setTimeout(()=>msgEl.textContent = '',8000);
+        }
+      });
+    }
+    setupFormAjax('classForm','classFormMsg');
+    setupFormAjax('projForm','projFormMsg');
+    setupFormAjax('feedbackForm','fbMsg');
+
+    /* ----------- Feedback local storage fallback (for instant display) ---------- */
+    const STORAGE_KEY = 'kk_feedback_v3';
+    function readFeedbacks(){ try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e){ return []; } }
+    function writeFeedbacks(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function renderFeedbacks(){
+      const list = readFeedbacks(); const classContainer = document.getElementById('classReviews'); const projectContainer = document.getElementById('projectReviews');
+      classContainer.innerHTML = ''; projectContainer.innerHTML = '';
+      list.sort((a,b)=> new Date(b.time) - new Date(a.time));
+      list.forEach(item=>{
+        const card = document.createElement('div'); card.className='review-card';
+        const initial = (item.name||'U').trim().charAt(0).toUpperCase();
+        const avatar = document.createElement('div'); avatar.className='avatar'; avatar.textContent = initial;
+        const body = document.createElement('div'); body.style.flex='1';
+        body.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div class="review-meta">${escapeHtml(item.name||'Anonymous')}</div><div class="muted" style="font-size:13px">${escapeHtml(item.role|| (item.type==='class' ? 'Student':'Client'))} • <small style="color:var(--muted)">${new Date(item.time).toLocaleString()}</small></div></div><div class="stars" aria-hidden="true">${'★'.repeat(item.rating)}${'☆'.repeat(5-item.rating)}</div></div><p style="margin:8px 0 0;color:var(--muted)">${escapeHtml(item.message)}</p>`;
+        card.appendChild(avatar); card.appendChild(body);
+        if (item.type === 'class') classContainer.appendChild(card); else projectContainer.appendChild(card);
+      });
+      if (!classContainer.children.length) classContainer.innerHTML = '<div class="muted">No class testimonials yet.</div>';
+      if (!projectContainer.children.length) projectContainer.innerHTML = '<div class="muted">No client reviews yet.</div>';
+    }
+    function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>"']/g, (c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    document.getElementById('feedbackForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // local persist + let AJAX handle remote submit
+      const name = document.getElementById('fbName').value.trim();
+      const role = document.getElementById('fbRole').value.trim();
+      const type = document.getElementById('fbType').value;
+      const rating = parseInt(document.getElementById('fbRating').value || '5', 10);
+      const message = document.getElementById('fbMessage').value.trim();
+      const fbMsg = document.getElementById('fbMsg');
+      if (!name || !type || !message) { fbMsg.style.color='#ff8a9b'; fbMsg.textContent='Please fill name, type and message.'; setTimeout(()=>fbMsg.textContent='',3000); return; }
+      const list = readFeedbacks(); const item = { id: Date.now().toString(36), name, role, type, rating, message, time: new Date().toISOString() };
+      list.push(item); writeFeedbacks(list); renderFeedbacks();
+      fbMsg.style.color = '#8ef0a3'; fbMsg.textContent = 'Thank you — feedback added.'; this.reset(); setTimeout(()=>fbMsg.textContent='',3000);
+    });
+    renderFeedbacks();
+
+    /* ----------- FAQ accordion & search ---------- */
+    document.querySelectorAll('.faq .q').forEach(q=>{
+      q.addEventListener('click', ()=>{
+        const a = q.nextElementSibling; const expanded = a.style.display === 'block';
+        document.querySelectorAll('.faq .a').forEach(x=>x.style.display='none');
+        document.querySelectorAll('.faq .q span:last-child').forEach(x=>x.textContent = '+');
+        if (!expanded) { a.style.display = 'block'; q.querySelector('span:last-child').textContent = '−'; }
+      });
+    });
+    document.getElementById('faqSearch').addEventListener('input', (e)=>{
+      const term = e.target.value.trim().toLowerCase();
+      const qs = document.querySelectorAll('.faq .q');
+      qs.forEach(q=>{
+        const txt = q.textContent.toLowerCase() + ' ' + (q.dataset.answer||'');
+        const match = !term || txt.includes(term);
+        q.style.display = match ? 'flex' : 'none';
+        if (!match) q.nextElementSibling.style.display = 'none';
+      });
+    });
+    document.getElementById('clearFaq').addEventListener('click', ()=>{ document.getElementById('faqSearch').value=''; document.getElementById('faqSearch').dispatchEvent(new Event('input')); });
+
+    /* ----------- Currency auto-detect (simple) ---------- */
+    (function(){
+      const userLang = navigator.language || navigator.userLanguage || 'en-US';
+      const region = (userLang.split('-')[1] || '').toUpperCase();
+      const map = { 'IN':'INR', 'US':'USD', 'GB':'USD', 'EU':'EUR', 'FR':'EUR', 'DE':'EUR', 'ES':'EUR' };
+      const guess = map[region] || 'USD';
+      if (document.getElementById('currency')) document.getElementById('currency').value = guess;
+      if (document.getElementById('headerCurrency')) document.getElementById('headerCurrency').value = guess;
+      updatePrices(guess);
+    })();
+
+    // currency syncing & update pricing display
+    function updatePrices(currency){
+      document.querySelectorAll('.price-amount').forEach(el=>{
+        const usd = el.dataset.usd; const inr = el.dataset.inr; const eur = el.dataset.eur;
+        if (currency==='INR') el.innerHTML = '₹' + inr + ' <span class="muted">(~$' + usd + ')</span>';
+        else if (currency==='EUR') el.innerHTML = '€' + eur + ' <span class="muted">(~$' + usd + ')</span>';
+        else el.innerHTML = '$' + usd + ' <span class="muted">(~₹' + inr + ')</span>';
+      });
+    }
+    document.getElementById('currency').addEventListener('change', (e)=> { updatePrices(e.target.value); document.getElementById('headerCurrency').value = e.target.value; });
+    document.getElementById('headerCurrency').addEventListener('change', (e)=> { updatePrices(e.target.value); if (document.getElementById('currency')) document.getElementById('currency').value = e.target.value; });
+    document.getElementById('floatCurrency').addEventListener('change', (e)=>{
+      const map = { '$':'USD','₹':'INR','€':'EUR' }; const code = map[e.target.value] || 'USD';
+      updatePrices(code);
+      if (document.getElementById('currency')) document.getElementById('currency').value = code;
+      if (document.getElementById('headerCurrency')) document.getElementById('headerCurrency').value = code;
+    });
+
+    /* ----------- Theme toggle (Light/Dark) with system detection ---------- */
+    const modeToggle = document.getElementById('modeToggle');
+    let light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    function applyMode(isLight){
+      if (isLight) {
+        document.documentElement.style.setProperty('--bg','#f7f9fc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--text','#0b1220');
+        document.documentElement.style.setProperty('--muted','#556078');
+        document.documentElement.style.setProperty('--accent','#00a3a3');
+        document.documentElement.style.setProperty('--accent2','#4caf50');
+      } else {
+        document.documentElement.style.setProperty('--bg','#0a0f1c');
+        document.documentElement.style.setProperty('--card','#12182b');
+        document.documentElement.style.setProperty('--text','#f5f7fa');
+        document.documentElement.style.setProperty('--muted','#9aa4c2');
+        document.documentElement.style.setProperty('--accent','#00e6e6');
+        document.documentElement.style.setProperty('--accent2','#7fff00');
+      }
+    }
+    applyMode(light);
+    modeToggle.addEventListener('click', ()=> { light = !light; applyMode(light); });
+
+    /* ----------- Cookie banner handling ---------- */
+    const cookieBanner = document.getElementById('cookieBanner');
+    if (!localStorage.getItem('kk_cookies_v2')) cookieBanner.style.display = 'flex';
+    document.getElementById('acceptCookies').addEventListener('click', ()=>{ localStorage.setItem('kk_cookies_v2','1'); cookieBanner.style.display='none'; });
+    document.getElementById('manageCookies').addEventListener('click', ()=>{ alert('Cookie management panel not implemented in this static file — add server-side UI to manage consents.'); });
+
+    /* ----------- Calendly placeholder for instant booking ---------- */
+    document.getElementById('bookCalendar') && document.getElementById('bookCalendar').addEventListener('click', ()=>{
+      window.open('https://calendly.com/your-calendly-link', '_blank'); // <-- replace with your calendly link
+    });
+
+    /* ----------- Payment placeholder ---------- */
+    document.getElementById('payDeposit') && document.getElementById('payDeposit').addEventListener('click', ()=>{ alert('Payment placeholder — integrate Stripe/Razorpay/PayPal server-side and replace this handler.'); });
+
+    /* ----------- Small accessibility: focus styles ----------- */
+    document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
+      el.addEventListener('focus', ()=> el.style.outline = '3px solid rgba(0,230,230,0.10)');
+      el.addEventListener('blur', ()=> el.style.outline = '');
+    });
+
+    /* ----------- Local time display for availability (convert IST to local) ---------- */
+    (function(){
+      // show how hero availability maps to user's local time
+      const localNote = document.getElementById('localTimeNote');
+      try {
+        const now = new Date();
+        // function to convert IST hh:mm to user's local time string
+        function istToLocal(h,m){
+          // IST offset = +5.5
+          const utc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), h - 5, m - 30, 0);
+          const local = new Date(utc);
+          return local.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        const startLocal = istToLocal(3,0);
+        const endLocal = istToLocal(0,0); // 12 AM IST => 00:00 next day in IST -> maps to local
+        localNote.textContent = `In your local time that is roughly ${startLocal} — ${endLocal}`;
+      } catch(e){}
+    })();
+
+    /* ----------- Language switching: Google Translate quick set via cookie ---------- */
+    // We include google translate widget below, and also provide a simple setTranslation function that sets the googtrans cookie.
+    function setCookie(name, value, days) {
+      let expires = "";
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days*24*60*60*1000));
+        expires = "; expires=" + date.toUTCString();
+      }
+      document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+    }
+    function setGoogleTranslate(langCode){
+      // google translate uses 'googtrans' cookie with format /source/target (e.g. /en/hi)
+      const g = 'googtrans';
+      if (langCode === 'auto') {
+        // reset translation
+        setCookie(g, '/auto/en', 365);
+      } else {
+        setCookie(g, '/auto/' + langCode, 365);
+      }
+      // reload to apply (simplest approach)
+      location.reload();
+    }
+    document.getElementById('langSelect').addEventListener('change', (e)=>{
+      const val = e.target.value;
+      setGoogleTranslate(val);
+    });
+
+    /* Load Google Translate element (it will show a hidden widget we used via cookie) */
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+    }
+    (function(){
+      const s = document.createElement('script'); s.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; s.async = true; document.head.appendChild(s);
+    })();
+
+    /* ----------- Accessibility: set tabindex for dynamic content if needed ---------- */
+    // nothing extra needed here
+
+    /* ----------- Useful developer notes (console) ---------- */
+    console.log('Loaded Khushi portfolio UI — remember to replace placeholders: GA ID, Calendly, payment endpoints, Formspree endpoints if needed.');
+
+  </script>
+</body>
+</html>
