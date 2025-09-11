@@ -40,7 +40,6 @@
     })();
   </script>
 
-  <!-- Google Translate widget: we initialize below and also provide a language selector that sets googtrans cookie -->
   <style>
     :root{
       --bg:#0a0f1c; --surface:#0f1624; --card:#12182b; --text:#f5f7fa; --muted:#9aa4c2;
@@ -50,6 +49,8 @@
       --glass: rgba(255,255,255,0.03);
       --accent-cta: linear-gradient(135deg,var(--accent),var(--accent2));
       --reading-size: 16px;
+      --header-bg: rgba(10,15,25,0.98);
+      --header-text: var(--text);
     }
     *{box-sizing:border-box}
     html,body{height:100%}
@@ -61,13 +62,16 @@
     /* top progress bar (scroll) */
     #scrollProgress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:250}
 
-    /* Header */
-    header{position:sticky;top:0;z-index:220;background:linear-gradient(180deg,rgba(10,15,25,0.98), rgba(10,15,25,0.90));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+    /* Header layout improved for visibility */
+    header{position:sticky;top:0;z-index:220;background:linear-gradient(180deg,var(--header-bg), rgba(10,15,25,0.90));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px;max-width:var(--maxw);margin:0 auto}
+    .nav-left{display:flex;align-items:center;gap:12px;min-width:0}
     .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-family:Space Grotesk, sans-serif;font-size:18px;color:var(--accent)}
     .brand img{width:48px;height:48px;border-radius:50%;border:2px solid rgba(0,230,230,0.15);object-fit:cover}
-    .nav-links{display:flex;gap:10px;align-items:center}
-    .nav-links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    /* nav center is flexible and wraps */
+    .nav-center{flex:1;display:flex;justify-content:center;align-items:center;padding:0 12px}
+    .nav-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow:auto;max-width:100%}
+    .nav-links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;white-space:nowrap}
     .nav-links a:hover, .nav-links a.active{background:var(--card);color:var(--accent)}
     .cta{background:var(--accent);color:#000;padding:8px 14px;border-radius:12px;font-weight:700}
 
@@ -76,9 +80,11 @@
     .small{font-size:13px;color:var(--muted)}
     .hidden{display:none}
 
-    /* Mobile drawer */
-    .toggle{display:none;background:none;border:0;color:var(--text);font-size:22px}
-    @media(max-width:920px){ .nav-links{display:none} .toggle{display:block} }
+    /* Mobile drawer toggle */
+    .toggle{display:none;background:none;border:0;color:var(--header-text);font-size:22px}
+    @media(max-width:920px){ .nav-center{display:none} .toggle{display:block} }
+
+    /* Drawer */
     .drawer{position:fixed;right:0;top:0;height:100%;width:320px;background:var(--card);transform:translateX(110%);transition:transform .28s ease;padding:20px;box-shadow: -6px 0 24px rgba(0,0,0,0.6);z-index:260}
     .drawer.open{transform:translateX(0)}
     .drawer a{display:block;padding:10px 0;color:var(--text);border-bottom:1px dashed rgba(255,255,255,0.02)}
@@ -118,8 +124,6 @@
     .project-card{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);transition:transform .33s ease, box-shadow .33s ease;display:flex;flex-direction:column;min-height:160px}
     .project-card:hover{transform:translateY(-8px);box-shadow:0 22px 36px rgba(0,0,0,0.5)}
     .project-card .thumb{height:120px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center}
-    .project-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-    .project-card:hover .thumb img{transform:scale(1.06)}
     .project-card h4{margin:6px 0 6px}
     .project-meta{display:flex;gap:8px;align-items:center;margin-top:auto}
 
@@ -189,6 +193,23 @@
     /* small responsive tweaks */
     @media(max-width:640px){ .profile img{width:110px;height:110px} .chip{font-size:12px;padding:6px 8px} .section-title{font-size:1.35rem} .container{padding:14px} }
 
+    /* NAV small-screen improvements: show nav links in a second row when enough space */
+    @media(min-width:920px){
+      .nav { padding:16px 28px; }
+      .nav .right-controls { display:flex; gap:12px; align-items:center; }
+    }
+    @media(max-width:480px){
+      .brand img { width:40px; height:40px; }
+      .brand { gap:8px; }
+    }
+
+    /* Ensure inputs have focus outline for keyboard users */
+    :focus { outline: none; }
+    a:focus, button:focus, input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(0,230,230,0.06); border-radius:8px; }
+
+    /* Hide scrollbars for nav-links but allow scroll */
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body>
@@ -198,24 +219,26 @@
   <!-- HEADER -->
   <header>
     <div class="nav container" role="navigation" aria-label="Main navigation">
-      <div style="display:flex;align-items:center;gap:12px">
+      <div class="nav-left" style="display:flex;align-items:center;gap:12px;min-width:0">
         <a class="brand" href="#home" aria-label="Home"><img src="profile pic.jpg" alt="Khushi Kumari - Java Developer">Khushi Kumari</a>
         <!-- breadcrumbs (updates on scroll) -->
         <div id="breadcrumb" style="color:var(--muted);font-size:13px;margin-left:8px">Home</div>
       </div>
 
-      <nav class="nav-links" aria-label="Main nav links">
-        <a href="#about" data-target="about">About</a>
-        <a href="#services" data-target="services">Services</a>
-        <a href="#projects" data-target="projects">Projects</a>
-        <a href="#experience" data-target="experience">Experience</a>
-        <a href="#pricing" data-target="pricing">Pricing</a>
-        <a href="#book" data-target="book" class="cta">Free Demo</a>
-        <a href="#feedback" data-target="feedback">Feedback</a>
-        <a href="#contact" data-target="contact">Contact</a>
-      </nav>
+      <div class="nav-center" aria-hidden="false">
+        <nav class="nav-links" aria-label="Main nav links">
+          <a href="#about" data-target="about">About</a>
+          <a href="#services" data-target="services">Services</a>
+          <a href="#projects" data-target="projects">Projects</a>
+          <a href="#experience" data-target="experience">Experience</a>
+          <a href="#pricing" data-target="pricing">Pricing</a>
+          <a href="#book" data-target="book" class="cta">Free Demo</a>
+          <a href="#feedback" data-target="feedback">Feedback</a>
+          <a href="#contact" data-target="contact">Contact</a>
+        </nav>
+      </div>
 
-      <div style="display:flex;gap:8px;align-items:center">
+      <div class="right-controls" style="display:flex;gap:8px;align-items:center">
         <!-- Language selector using Google Translate cookie approach -->
         <select id="langSelect" aria-label="Select language" title="Change language" style="border-radius:10px;padding:8px;background:var(--card);border:1px solid rgba(255,255,255,0.03);color:var(--muted)">
           <option value="auto">Language</option>
@@ -231,7 +254,7 @@
           <option value="EUR">€ EUR</option>
         </select>
 
-        <button class="tab mode-toggle" id="modeToggle" aria-label="Toggle theme">Dark/Light</button>
+        <button class="tab mode-toggle" id="modeToggle" aria-label="Toggle theme" aria-pressed="false">🌙</button>
         <button class="toggle" id="openMenu" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -415,48 +438,48 @@
       <style>@keyframes scrollLogos { 0% { transform: translateX(0);} 100% { transform: translateX(-30%);} }</style>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- PROJECTS (images removed per request) -->
     <section id="projects" aria-labelledby="projects-title" class="reveal">
       <h2 id="projects-title" class="section-title">Projects</h2>
       <p class="section-sub muted">Selected projects that highlight production readiness, payment integrations, real-time systems, and dashboards.</p>
       <div class="projects">
         <article class="project-card card">
-          <div class="thumb"><img src="https://picsum.photos/800/400?random=1" alt="E-commerce screenshot"></div>
+          <div class="thumb" aria-hidden="true"><div style="font-size:14px;color:var(--muted)">Visual removed — project screenshot omitted</div></div>
           <h4>E-commerce App</h4>
           <p class="muted">Spring Boot + Angular. Payment integration & 1000+ daily transactions.</p>
           <div class="project-meta"><a class="small" href="#" target="_blank">Live demo</a><a class="small" href="#" target="_blank">Source</a></div>
         </article>
 
         <article class="project-card card">
-          <div class="thumb"><img src="https://picsum.photos/800/400?random=2" alt="E-Gas screenshot"></div>
+          <div class="thumb" aria-hidden="true"><div style="font-size:14px;color:var(--muted)">Visual removed — project screenshot omitted</div></div>
           <h4>E-Gas Booking</h4>
           <p class="muted">Real-time booking & scheduling, Java + Spring backend.</p>
           <div class="project-meta"><a class="small" href="#">Case study</a></div>
         </article>
 
         <article class="project-card card">
-          <div class="thumb"><img src="https://picsum.photos/800/400?random=3" alt="Bus portal screenshot"></div>
+          <div class="thumb" aria-hidden="true"><div style="font-size:14px;color:var(--muted)">Visual removed — project screenshot omitted</div></div>
           <h4>Bus Reservation Portal</h4>
           <p class="muted">Seat selection, availability, and secure payments.</p>
           <div class="project-meta"><a class="small" href="#">Live demo</a></div>
         </article>
 
         <article class="project-card card">
-          <div class="thumb"><img src="https://picsum.photos/800/400?random=4" alt="Kanban screenshot"></div>
+          <div class="thumb" aria-hidden="true"><div style="font-size:14px;color:var(--muted)">Visual removed — project screenshot omitted</div></div>
           <h4>Kanban Task App</h4>
           <p class="muted">Team collaboration with board, tasks & realtime updates.</p>
           <div class="project-meta"><a class="small" href="#">Source</a></div>
         </article>
 
         <article class="project-card card">
-          <div class="thumb"><img src="https://picsum.photos/800/400?random=5" alt="Portfolio builder screenshot"></div>
+          <div class="thumb" aria-hidden="true"><div style="font-size:14px;color:var(--muted)">Visual removed — project screenshot omitted</div></div>
           <h4>Portfolio Builder</h4>
           <p class="muted">Fast deploy portfolio template & admin customization.</p>
           <div class="project-meta"><a class="small" href="#">Template</a></div>
         </article>
 
         <article class="project-card card">
-          <div class="thumb"><img src="https://picsum.photos/800/400?random=6" alt="Invoice system screenshot"></div>
+          <div class="thumb" aria-hidden="true"><div style="font-size:14px;color:var(--muted)">Visual removed — project screenshot omitted</div></div>
           <h4>Invoice Management System</h4>
           <p class="muted">Automated billing, PDF invoices & reporting dashboard.</p>
           <div class="project-meta"><a class="small" href="#">Case study</a></div>
@@ -551,7 +574,7 @@
           <div class="form-grid">
             <input name="name" type="text" placeholder="Name *" required aria-label="Name">
             <input name="email" type="email" placeholder="Email *" required aria-label="Email">
-            <input id="classPhone" name="phone" type="tel" placeholder="+91 7479747781" pattern="^\+?[0-9\s\-]{6,20}$" aria-label="Phone">
+            <input id="classPhone" name="phone" type="tel" placeholder="+91 7479747781" pattern="^\+?[0-9\s\-]{6,20}$" aria-label="Phone" required>
             <select name="classType" required aria-label="Class type">
               <option value="">Select Class Type</option>
               <option>Java</option>
@@ -562,7 +585,7 @@
               <option>AI Course</option>
               <option>Java Core</option>
             </select>
-            <input name="preferred_date" type="text" placeholder="Preferred date (e.g. 10 Sep 2025)">
+            <input name="preferred_date" type="text" placeholder="Preferred date (e.g. 10 Sep 2025)" required>
             <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end">
               <button type="button" class="btn ghost" id="classNext">Next →</button>
             </div>
@@ -571,7 +594,7 @@
 
         <fieldset class="form-step" data-step="2">
           <div class="form-grid">
-            <textarea name="requirements" placeholder="Any specific topics or requirements?" aria-label="Requirements"></textarea>
+            <textarea name="requirements" placeholder="Any specific topics or requirements?" aria-label="Requirements" required></textarea>
             <input name="timezone" type="text" placeholder="Your timezone (optional)">
             <div style="grid-column:1/-1" class="form-actions">
               <button type="button" class="btn ghost" id="classBack">← Back</button>
@@ -592,7 +615,7 @@
           <div class="form-grid">
             <input name="name" type="text" placeholder="Name *" required>
             <input name="email" type="email" placeholder="Email *" required>
-            <input id="projPhone" name="phone" type="tel" placeholder="+44 7123 456789" pattern="^\+?[0-9\s\-]{6,20}$">
+            <input id="projPhone" name="phone" type="tel" placeholder="+44 7123 456789" pattern="^\+?[0-9\s\-]{6,20}$" required>
             <input name="company" type="text" placeholder="Company (optional)">
             <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end">
               <button type="button" class="btn ghost" id="projNext">Next →</button>
@@ -603,7 +626,7 @@
         <fieldset class="form-step" data-step="2">
           <div class="form-grid">
             <textarea name="description" placeholder="Project Description *" required></textarea>
-            <input name="deadline" type="text" placeholder="Deadline (e.g. 10 Sep 2025)">
+            <input name="deadline" type="text" placeholder="Deadline (e.g. 10 Sep 2025)" required>
             <input name="attachment" type="file" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
             <div style="grid-column:1/-1" class="form-actions">
               <button type="button" class="btn ghost" id="projBack">← Back</button>
@@ -758,11 +781,7 @@
     </div>
   </div>
 
-  <!-- Google Translate element (hidden by default - used by language selector) -->
   <div id="google_translate_element" style="display:none"></div>
-
-  <!-- reCAPTCHA placeholder -->
-  <!-- <script src="https://www.google.com/recaptcha/api.js?render=your_site_key"></script> -->
 
   <script>
     /* ----------- Basic UI wiring and helpers ----------- */
@@ -774,13 +793,16 @@
     document.getElementById('closeMenu').addEventListener('click', ()=>{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true') });
 
     // smooth anchor scroll for navigation
-    document.querySelectorAll('.nav-links a').forEach(a=>{
+    document.querySelectorAll('.nav-links a, .drawer a').forEach(a=>{
       a.addEventListener('click', (e)=>{
-        e.preventDefault();
         const href = a.getAttribute('href');
-        if (!href || !href.startsWith('#')) return;
-        const el = document.querySelector(href);
-        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+          // close drawer on mobile
+          if (drawer.classList.contains('open')) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+        }
       });
     });
 
@@ -793,7 +815,7 @@
     // scroll progress
     window.addEventListener('scroll', ()=>{
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (window.scrollY / docHeight) * 100;
+      const scrolled = (window.scrollY / (docHeight || 1)) * 100;
       scrollProgress.style.width = scrolled + '%';
       // back to top show
       const backTop = document.getElementById('backTop');
@@ -850,13 +872,14 @@
     const counterObserver = new IntersectionObserver((entries, obs)=>{
       entries.forEach(entry=>{
         if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.target || '0', 10);
-          if (!el.__animated) { animateCounter(el, target); el.__animated = true; }
-          obs.unobserve(el);
+          const el = entry.target.querySelector('.counter') || entry.target;
+          const target = parseInt((el.dataset && el.dataset.target) || el.getAttribute('data-target') || '0', 10);
+          if (el && !el.__animated) { animateCounter(el, target); el.__animated = true; }
+          obs.unobserve(entry.target);
         }
       });
     }, {threshold:0.4});
+    // observe hero counters individually
     document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
 
     /* ----------- Back to top click ---------- */
@@ -873,6 +896,9 @@
         steps.forEach((s,i)=> s.classList.toggle('active', i===index));
         const percent = Math.round(((index) / (steps.length - 1)) * 100);
         if (progressEl) progressEl.style.width = percent + '%';
+        // keep focus on first input
+        const first = steps[index].querySelector('input,select,textarea,button');
+        if (first) first.focus();
       }
       showStep(0);
       const nextBtn = document.getElementById(nextBtnId);
@@ -931,6 +957,7 @@
     function writeFeedbacks(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
     function renderFeedbacks(){
       const list = readFeedbacks(); const classContainer = document.getElementById('classReviews'); const projectContainer = document.getElementById('projectReviews');
+      if (!classContainer || !projectContainer) return;
       classContainer.innerHTML = ''; projectContainer.innerHTML = '';
       list.sort((a,b)=> new Date(b.time) - new Date(a.time));
       list.forEach(item=>{
@@ -1012,9 +1039,17 @@
       if (document.getElementById('headerCurrency')) document.getElementById('headerCurrency').value = code;
     });
 
-    /* ----------- Theme toggle (Light/Dark) with system detection ---------- */
+    /* ----------- Theme toggle (Light/Dark) with system detection + persistence ---------- */
     const modeToggle = document.getElementById('modeToggle');
-    let light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    // Determine initial theme: localStorage -> system preference -> default dark
+    const savedTheme = localStorage.getItem('kk_theme'); // 'light' or 'dark'
+    let light;
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      light = savedTheme === 'light';
+    } else {
+      light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    }
+
     function applyMode(isLight){
       if (isLight) {
         document.documentElement.style.setProperty('--bg','#f7f9fc');
@@ -1023,6 +1058,11 @@
         document.documentElement.style.setProperty('--muted','#556078');
         document.documentElement.style.setProperty('--accent','#00a3a3');
         document.documentElement.style.setProperty('--accent2','#4caf50');
+        document.documentElement.style.setProperty('--header-bg','rgba(255,255,255,0.96)');
+        document.documentElement.style.setProperty('--header-text','#0b1220');
+        document.body.classList.remove('dark-mode');
+        modeToggle.textContent = '🌙';
+        modeToggle.setAttribute('aria-pressed','false');
       } else {
         document.documentElement.style.setProperty('--bg','#0a0f1c');
         document.documentElement.style.setProperty('--card','#12182b');
@@ -1030,8 +1070,16 @@
         document.documentElement.style.setProperty('--muted','#9aa4c2');
         document.documentElement.style.setProperty('--accent','#00e6e6');
         document.documentElement.style.setProperty('--accent2','#7fff00');
+        document.documentElement.style.setProperty('--header-bg','rgba(10,15,25,0.98)');
+        document.documentElement.style.setProperty('--header-text','#f5f7fa');
+        document.body.classList.add('dark-mode');
+        modeToggle.textContent = '☀️';
+        modeToggle.setAttribute('aria-pressed','true');
       }
+      // save preference
+      localStorage.setItem('kk_theme', isLight ? 'light' : 'dark');
     }
+    // apply initial
     applyMode(light);
     modeToggle.addEventListener('click', ()=> { light = !light; applyMode(light); });
 
@@ -1074,8 +1122,32 @@
       } catch(e){}
     })();
 
-    /* ----------- Language switching: Google Translate quick set via cookie ---------- */
-    // We include google translate widget below, and also provide a simple setTranslation function that sets the googtrans cookie.
+    /* ----------- Nav horizontal scroll support for overflow (keyboard) ---------- */
+    (function(){
+      const navLinksEl = document.querySelector('.nav-links');
+      if (navLinksEl) {
+        navLinksEl.addEventListener('wheel', (e)=> {
+          if (e.deltaY === 0) return;
+          navLinksEl.scrollLeft += e.deltaY;
+        });
+      }
+    })();
+
+    /* ----------- Simple keyboard: close drawer on Escape ---------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden','true');
+      }
+    });
+
+    /* ----------- Navbar: make sure active link highlight works on load ---------- */
+    (function(){
+      const id = location.hash ? location.hash.substring(1) : 'home';
+      navLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    })();
+
+    /* ----------- Small utilities for setting cookies and translation ---------- */
     function setCookie(name, value, days) {
       let expires = "";
       if (days) {
@@ -1086,7 +1158,6 @@
       document.cookie = name + "=" + (value || "")  + expires + "; path=/";
     }
     function setGoogleTranslate(langCode){
-      // google translate uses 'googtrans' cookie with format /source/target (e.g. /en/hi)
       const g = 'googtrans';
       if (langCode === 'auto') {
         // reset translation
@@ -1102,7 +1173,6 @@
       setGoogleTranslate(val);
     });
 
-    /* Load Google Translate element (it will show a hidden widget we used via cookie) */
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
     }
@@ -1110,10 +1180,6 @@
       const s = document.createElement('script'); s.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; s.async = true; document.head.appendChild(s);
     })();
 
-    /* ----------- Accessibility: set tabindex for dynamic content if needed ---------- */
-    // nothing extra needed here
-
-    /* ----------- Useful developer notes (console) ---------- */
     console.log('Loaded Khushi portfolio UI — remember to replace placeholders: GA ID, Calendly, payment endpoints, Formspree endpoints if needed.');
 
   </script>
